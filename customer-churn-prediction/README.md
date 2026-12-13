@@ -1,187 +1,41 @@
-# Customer Churn Prediction
+# 📉 Customer Churn Prediction
 
-A Machine Learning project that predicts whether a telecom customer is likely to leave a service provider (churn) using a **Random Forest Classifier**.
+Predicts whether a telecom customer will leave, using a Random Forest inside a scikit-learn Pipeline, with a command-line tool to score new customers.
 
-This project uses the [Telco Customer Churn Dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) and follows the complete Machine Learning workflow, including Exploratory Data Analysis (EDA), data preprocessing, model training, evaluation, and customer churn prediction.
+Dataset: [Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
 
-## Features
+## Results
+| Split | Accuracy | Macro precision | Macro recall | Macro F1 |
+|---|---|---|---|---|
+| Train | 82.8% | 0.788 | 0.849 | 0.803 |
+| Test | 78.4% | 0.739 | 0.785 | 0.750 |
 
-- **Exploratory Data Analysis (EDA):** Analyzes data summaries, feature distributions, box plots, and correlation heatmaps.
-- **Data Cleaning:** Performs data cleaning and generates a cleaned dataset.
-- **Data Preprocessing:** Uses median imputation and feature scaling for numerical features, along with most-frequent imputation and one-hot encoding for categorical features.
-- **Model Training:** Builds a Random Forest Classifier using a Scikit-learn Pipeline that combines preprocessing and model training.
-- **Model Evaluation:** Evaluates model performance using accuracy, macro precision, macro recall, macro F1-score, classification reports, and confusion matrices.
-- **Customer Prediction:** Provides an interactive command-line interface (CLI) to enter customer details and predict churn probability.
+A ~4.4-point train/test gap suggests mild overfitting. Next steps: tune `max_depth` / `min_samples_leaf`, report ROC-AUC and recall on churners, try class weights.
 
-## Project Structure
+## Pipeline
+1. Load and clean data → `data/cleaned_data/Customer_Churn.csv`
+2. EDA: summaries, distributions, box plots, correlation heatmap
+3. Preprocess: numeric → median impute + scale; categorical → most-frequent impute + one-hot
+4. Train Random Forest in one `Pipeline`; save `models/model.pkl`
+5. Evaluate → `reports/metrics.json`, `reports/confusion_matrix.png`
+6. Predict: interactive CLI returns churn probability
 
-```text
-Customer-Churn-Prediction/
-│
-├── src/
-│   ├── config.py
-│   ├── EDA.py
-│   ├── load_data.py
-│   ├── preprocessing.py
-│   ├── train.py
-│   ├── evaluate.py
-│   └── predict.py
-│
-├── data/
-│   ├── raw/
-│   └── cleaned_data/
-│
-├── models/
-│
-├── reports/
-│
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-└── README.md
+## Structure
+```
+customer-churn-prediction/
+├── src/  config.py · load_data.py · EDA.py · preprocessing.py · train.py · evaluate.py · predict.py
+├── data/ raw/ · cleaned_data/
+├── models/  reports/  notebooks/
+└── requirements.txt
 ```
 
-## Installation and Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/JagjeetSonwalkar/customer-churn-prediction.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
-cd customer-churn-prediction
-```
-
-### 3. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activate the Virtual Environment
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-```
-
-### 5. Install Dependencies
-
+## Run
 ```bash
 pip install -r requirements.txt
+python src/train.py
+python src/evaluate.py
+python src/predict.py
 ```
 
-## Dataset
-
-This project uses the [Telco Customer Churn Dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
-
-Download the dataset from Kaggle and place the CSV file in the following location:
-
-```text
-data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
-```
-
-## How to Run the Project
-
-Run the following scripts in the specified order from the `src/` directory.
-
-### 1. Exploratory Data Analysis and Data Cleaning
-
-```bash
-python EDA.py
-```
-
-Explores the dataset, performs data cleaning, and generates the cleaned CSV file.
-
-### 2. Model Training
-
-```bash
-python train.py
-```
-
-Trains the Random Forest Classifier, evaluates its performance, and saves the trained model.
-
-### 3. Customer Churn Prediction
-
-```bash
-python predict.py
-```
-
-Starts an interactive CLI that collects customer information and predicts the probability of churn.
-
-## Example Prediction
-
-```text
---- Result ---
-
-Churn Probability: 63.4%
-Prediction       : Churn
-```
-
-*Example output for illustration purposes.*
-
-## Model Details
-
-| Component | Description |
-|---|---|
-| Problem Type | Binary Classification |
-| Algorithm | Random Forest Classifier |
-| Dataset | Telco Customer Churn |
-| Training Set | 80% |
-| Testing Set | 20% |
-| Preprocessing | Imputation, Scaling, One-Hot Encoding |
-| Evaluation | Accuracy, Precision, Recall, F1-score |
-
-## Model Results
-
-The Random Forest Classifier was evaluated on both training and testing datasets.
-
-### Performance Comparison
-
-| Evaluation Metric | Training | Testing |
-|---|---:|---:|
-| Accuracy | 82.77% | 78.35% |
-| Macro Precision | 78.83% | 73.86% |
-| Macro Recall | 84.92% | 78.52% |
-| Macro F1-score | 80.32% | 75.03% |
-
-### Key Observations
-
-- The model achieved **82.77% training accuracy**.
-- The model achieved **78.35% testing accuracy**.
-- The testing macro F1-score is **75.03%**.
-- The difference between training and testing performance indicates a generalization gap.
-- Further model tuning and experimentation may help improve performance on unseen data.
-
-*Note: These results are based on the evaluation metrics generated by the training script. Macro-averaged metrics are reported; class-specific metrics and ROC-AUC are not included in the current results.*
-
-## Technologies and Libraries
-
-- **Programming Language:** Python
-- **Data Manipulation:** Pandas, NumPy
-- **Machine Learning:** Scikit-learn
-- **Data Visualization:** Matplotlib, Seaborn
-- **Model Serialization:** Joblib
-
-## Future Improvements
-
-- Hyperparameter tuning using cross-validation.
-- Handling class imbalance using class weights and SMOTE.
-- Experimenting with advanced algorithms such as XGBoost and LightGBM.
-- Optimizing the prediction threshold based on business requirements.
-- Improving model performance using feature selection and engineering.
-- Deploying the model using Streamlit or a REST API.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+## Tools
+Python · pandas · NumPy · scikit-learn · joblib · Matplotlib · Seaborn
