@@ -1,41 +1,15 @@
-# Machine Learning Projects
+# 🤖 Machine Learning Projects
 
-Welcome to my Machine Learning Projects repository!
+Three supervised and unsupervised learning projects in Python, each with a documented workflow, honest results and limitations.
 
-This repository contains my machine learning projects developed using Python. These projects focus on data preprocessing, exploratory data analysis, model building, training, evaluation, and prediction.
+| Project | Task | Algorithms | Headline result |
+|---|---|---|---|
+| [customer-churn-prediction](customer-churn-prediction) | Binary classification | Random Forest in sklearn Pipeline | Test accuracy 78.4%, macro-F1 0.75 |
+| [Loan Repayment Prediction](Loan%20Repayment%20Prediction) | Imbalanced classification | Decision Tree, Bagging, AdaBoost, Random Forest, Gradient Boosting | ~85% accuracy equals the majority baseline; recall on defaulters only ~2% |
+| [Customer Segmentation](Customer%20Segmentation) | Clustering | K-Means (k=8) | Segments such as big spenders and high-balance/low-spend |
 
-## 📂 Repository Structure
+## Techniques
+Data cleaning · EDA · imputation · scaling · one-hot / label encoding · `Pipeline` + `ColumnTransformer` · train/test split · `StratifiedKFold` · `GridSearchCV` · ensemble learning · elbow method · model persistence (`joblib`) · evaluation (accuracy, macro precision/recall/F1, confusion matrix)
 
-### Supervised Learning
-Projects involving classification and regression algorithms.
-
-### Unsupervised Learning
-Projects involving clustering and pattern discovery.
-
-### Machine Learning Practice
-Practical implementations of machine learning concepts, feature engineering, and model evaluation techniques.
-
-## 🎯 Purpose
-
-- Develop practical machine learning skills.
-- Understand different machine learning algorithms.
-- Learn data preprocessing and feature engineering.
-- Build, train, and evaluate predictive models.
-- Apply machine learning to real-world problems.
-
-## 🛠️ Tools and Technologies
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-
-## 📌 Projects
-
-I will keep adding new machine learning projects as I learn and practise more.
-
----
-
-**This repository is part of my machine learning learning and project journey.**
+## Tools
+Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · joblib · Jupyter
