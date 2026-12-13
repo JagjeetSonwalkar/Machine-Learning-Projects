@@ -31,7 +31,6 @@ Practical implementations of machine learning concepts, feature engineering, and
 - Matplotlib
 - Seaborn
 - Scikit-learn
-- Jupyter Notebook
 
 ## 📌 Projects
 
